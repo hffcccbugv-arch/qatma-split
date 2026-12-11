@@ -1,0 +1,105 @@
+/* أساسيات الموقع المشتركة بين كل الصفحات: المتغيرات، التصفير والخطوط، الهيدر والقائمة، الأزرار، الأقسام العامة، الفوتر، ودرج السلة */
+/* المتغيرات والألوان: كل ألوان الموقع معرّفة هنا مرة واحدة */
+:root{--ink:#152136;--surface:#26374f;--band:#111c2e;--cream:#eadcc7;--text:#eee3d0;--muted:#c2b39e;--clay:#a44059;--wine:#843348;--rose:#d28a98;--line:#42536d;--gold:#dcc59b}
+/* أساسيات الصفحة: تصفير بسيط والخطوط واللينكات والعناوين */
+*{box-sizing:border-box}
+html{scroll-padding-top:90px;direction:rtl;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--text);font-family:'Cairo','DM Sans',sans-serif;text-align:right}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{font-family:'Cairo','Playfair Display',serif}
+h1,h2,h3,h4,p,li,small,b,span{overflow-wrap:break-word}
+h1 em,h2 em{font-style:normal;font-weight:500;color:var(--rose)}
+/* الهيدر والقائمة: الشريط العلوي والبراند والمنيو وزر السلة */
+.announcement{height:32px;display:flex;align-items:center;justify-content:center;gap:11px;background:var(--band);color:var(--cream);font-size:11px;font-weight:700}
+.site-header{height:83px;padding:0 7.5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30;background:rgba(21,33,54,.94);border-bottom:1px solid #ffffff18}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-symbol{width:43px;height:43px;border:1px solid #43536a;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--cream);font:800 29px 'Playfair Display'}
+img.brand-symbol{border:0;border-radius:11px;background:transparent;object-fit:contain}
+.brand-word{font-size:20px;font-weight:800;color:var(--cream)}
+.main-nav{display:flex;align-items:center;gap:30px}
+.main-nav a{font-size:13px;font-weight:700;color:var(--cream)}
+.header-cart{display:flex;align-items:center;gap:9px;border:0;padding:11px 15px;background:var(--wine);color:#fff4e6;font-size:13px;font-weight:700}
+.header-cart b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--cream);color:var(--ink);font-size:9px}
+.mobile-menu-btn{display:none}
+.eyebrow,.mini-kicker,.delivery-foot,.menu-bottom-note{font-size:11px;font-weight:800;color:var(--muted)}
+.eyebrow>span{width:7px;height:7px;border-radius:50%;background:var(--clay);display:inline-block}
+.hero h1,.section-pad h2,.story-copy h2,.reservation-intro h2,.closing-banner h2,.feedback-heading h2{font-size:clamp(28px,4.2vw,52px);line-height:1.3;font-weight:800;margin:24px 0 20px;color:var(--cream)}
+.hero-copy>p,.reservation-intro>p,.story-copy>p,.section-top>p,.delivery-heading p{font-size:14px;line-height:1.9;color:var(--muted)}
+.product-details p,.review p{font-size:12px;line-height:1.7;color:var(--muted)}
+/* الأزرار: الشكل الأساسي وأشكاله */
+.button{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:15px 19px;border:1px solid transparent;font-size:13px;font-weight:800}
+.button-dark{background:var(--wine);color:#fff4e6}
+.button-outline{border-color:#9a8b7b;color:var(--cream)}
+.button-cream{background:var(--cream);color:var(--ink)}
+.button-full{width:100%;margin-top:8px}
+/* شريط المميزات اللي تحت الهيرو */
+.benefits{padding:26px 7.5%;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;background:#25364f}
+.benefits>div{display:flex;align-items:center;gap:12px}
+.benefit-icon{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--clay);font-size:19px}
+.benefits b{font-size:13px;color:var(--cream)}
+.benefits small{margin-top:4px;font-size:11px;color:var(--muted)}
+/* الأقسام العامة: المسافات وعنوان القسم */
+.section-pad{padding:100px 7.5%}
+.section-top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:35px}
+.section-top h2,.delivery-heading h2{font-size:clamp(24px,3.2vw,42px);margin:17px 0 0}
+.delivery-card,.feedback-card,.reservation-card,.review{background:var(--surface);border:1px solid var(--line)}
+/* عن المطعم: القصة والصورة والاستيكر */
+.story-section{display:grid;grid-template-columns:1fr 1fr;min-height:450px;background:var(--surface);overflow:hidden}
+.story-photo{position:relative;min-height:430px;background:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=88') center/cover}
+.photo-sticker{position:absolute;left:-30px;bottom:35px;width:95px;height:95px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--cream);color:var(--ink);font:800 11px/1.3 'DM Sans'}
+.story-copy{align-self:center;padding:65px 13%}
+.story-copy>p{margin:20px 0 25px}
+/* الفورم: عنوان الكارت واللابل والإنبت */
+.form-card-heading{margin-bottom:22px}
+.form-card-heading h3{font-size:21px;font-weight:600;margin:9px 0 4px;color:var(--cream)}
+.reservation-card label,.checkout-panel label,.feedback-card label{display:block;margin-bottom:13px;font-size:12px;font-weight:800;color:var(--cream)}
+.reservation-card input,.reservation-card select,.checkout-panel input,.checkout-panel textarea,.feedback-card input,.feedback-card textarea{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #526078;background:#17263b;color:var(--cream);font-size:12px;outline:none;resize:vertical}
+.closing-banner .button{z-index:1}
+/* الفوتر */
+.footer{padding:35px 7.5% 20px;background:var(--band);color:#fff}
+.footer-main{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding-bottom:30px}
+.footer-bottom{display:flex;justify-content:space-between;border-top:1px solid #ffffff24;padding-top:18px;font-size:10px;color:var(--muted)}
+.footer-bottom b{color:var(--cream);margin-left:5px}
+/* السلة والدرج وشاشة الدفع والتوست */
+.drawer-shade,.checkout-shade{position:fixed;inset:0;z-index:50;background:#1b2a2299;opacity:0;visibility:hidden}
+.drawer-shade.show,.checkout-shade.show{opacity:1;visibility:visible}
+.cart-drawer{position:fixed;right:0;top:0;z-index:51;width:min(440px,100%);height:100%;padding:27px 27px 23px;display:flex;flex-direction:column;background:#1c2c44;color:var(--cream);transform:translateX(105%)}
+.cart-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #536078}
+.drawer-head h3{font-size:21px;font-weight:600;margin:8px 0 0;color:var(--cream)}
+.close-button{width:34px;height:34px;border:1px solid #e1e4da;border-radius:50%;background:#fffefa;color:var(--cream);font-size:21px}
+.drawer-items{flex:1;overflow:auto;padding:8px 0}
+.empty-bag{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:85px;gap:9px;color:var(--cream)}
+.empty-bag>span{font-size:33px;color:var(--clay)}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:9px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-line-right{display:flex;flex-direction:column;align-items:end;gap:8px}
+.drawer-summary{border-top:1px solid #536078;padding-top:17px}
+.summary-row{display:flex;justify-content:space-between;margin:9px 0;font-size:12px;color:var(--cream)}
+.summary-total{margin-top:13px;padding-top:13px;border-top:1px solid var(--line);font-size:14px;font-weight:800;color:var(--cream)}
+.drawer-summary .button{margin-top:16px}
+.checkout-shade{z-index:60;display:grid;place-items:center;padding:18px;overflow:auto}
+.checkout-panel{position:relative;width:min(470px,100%);max-height:95vh;overflow:auto;padding:34px;background:#1c2c44;color:var(--cream)}
+.checkout-close{position:absolute;right:20px;top:20px}
+.checkout-panel h3{font-size:31px;font-weight:600;line-height:1.08;margin:17px 0 8px;color:var(--cream)}
+.toast{position:fixed;bottom:24px;left:50%;z-index:80;padding:12px 18px;background:var(--wine);color:#fff4e6;font-size:9px;opacity:0;pointer-events:none;transform:translate(-50%,18px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.checkout-lead,.form-feedback,.footer-nav,.footer-main>p,.feedback-heading p{font-size:12px;color:var(--muted)}
+.feedback-card .form-card-heading h3{font-size:25px;color:var(--cream)}
+.feedback-card .form-card-heading p{font-size:10px;line-height:1.7;color:var(--muted)}
+.feedback-card .form-feedback{color:#e5c9a9}
+.reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:30px}
+.wa-float{position:fixed;bottom:20px;left:20px;z-index:70;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:#3a5578;color:#fff4e6;border:1px solid #ffffff2e;border-radius:999px;font:800 12px 'Cairo',sans-serif}
+.review{padding:20px 22px}
+/* لمسات أخيرة: تكملة صغيرة على عناصر من الأقسام اللي فوق */
+.brand-word small{display:block;margin-top:1px;font-size:7px;color:var(--cream)}
+.eyebrow{display:flex;align-items:center;gap:9px}
+.hero-copy>p,.reservation-intro>p,.story-copy>p{max-width:390px}
+.section-top>p{margin-bottom:7px}
+.benefits b,.benefits small{display:block}
+.form-feedback{margin-top:10px;line-height:1.6}
+.footer-main>p{text-align:center;line-height:2}
+.footer-nav{display:flex;justify-content:flex-end;gap:20px}
+.review-stars{margin-bottom:8px;font-size:13px;letter-spacing:3px;color:var(--gold)}
+.review b{font-size:12px;color:var(--cream)}

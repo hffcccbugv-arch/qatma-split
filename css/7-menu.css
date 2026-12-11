@@ -1,0 +1,26 @@
+/* صفحة المنيو: بلوك المنيو، غلاف المنيو وصفحات الكتاب */
+/* بلوك المنيو في صفحة المنيو: النص والكتاب */
+.menu-feature{display:grid;grid-template-columns:.72fr 1.28fr;align-items:stretch;min-height:370px;overflow:hidden;background:#293b57;border:1px solid #ffffff18}
+.menu-feature-copy{padding:45px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.menu-feature-copy h3{font-size:clamp(28px,3.6vw,44px);line-height:1.2;font-weight:600;margin:16px 0 12px;color:var(--cream)}
+.menu-feature-copy p{max-width:230px;margin:0 0 22px;font-size:10px;line-height:1.7;color:var(--muted)}
+.flipbook-top{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 12px;font-size:10px;font-weight:800;color:var(--cream)}
+.menu-bottom-note a{margin-left:auto;white-space:nowrap;color:var(--rose)}
+/* غلاف المنيو وصفحات الكتاب */
+.qatmah-cover{position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,58px)!important;border-radius:18px;background:#1b2b42!important;color:#fff!important}
+.qatmah-cover .mini-kicker,.qatmah-cover h3,.qatmah-cover p{position:relative;z-index:1;color:#fff!important}
+.qatmah-cover h3{font-size:clamp(42px,5.4vw,66px)!important;line-height:1.02!important}
+.qatmah-cover h3 em{font-size:.52em!important;color:#e4c99e!important}
+.qatmah-cover p{max-width:290px!important;font-size:clamp(13px,1.35vw,16px)!important;line-height:1.65!important}
+.menu-gallery-wrap{padding:16px;background:#1c2c44}
+.menu-page{margin:0;overflow:hidden;background:#0d1726;border:1px solid #536078}
+.menu-page img{display:block;width:100%;height:auto}
+.menu-bottom-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+/* صفحة المنيو: الكتاب صفحتين وصفحتين والزرار اللي بيقلّب */
+.book{display:flex;align-items:center;gap:12px;padding:4px 0}
+.book-pages{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+.book-pages .menu-page{margin:0}
+.book-pages img{display:block;width:100%;aspect-ratio:560 / 767;object-fit:cover;background:#1d2d45}
+.book-arrow{border:1px solid #536078;background:#1d2d45;color:#e8d9c2;border-radius:3px;padding:18px 14px;min-width:74px;font:800 9px 'DM Sans',sans-serif;letter-spacing:0.12em;cursor:pointer;transition:0.2s}
+.book-arrow:hover,.book-arrow:focus-visible{background:#843348;border-color:#a44b60;color:#fff4e6}
+.book-arrow,.book-pages img{transition:none}

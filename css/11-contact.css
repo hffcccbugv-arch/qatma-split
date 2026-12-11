@@ -1,0 +1,18 @@
+/* صفحة التواصل: التقييمات وفورم الشكوى */
+/* التواصل والتقييم: كروت الشكاوى والتقييم والريفيوهات وزر واتساب */
+.feedback-section{background:#1b2941;color:var(--cream)}
+.feedback-heading{max-width:650px;margin-bottom:32px}
+.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.feedback-card{padding:28px;color:var(--cream)}
+.feedback-card label{margin:14px 0;font-size:9px;font-weight:700}
+.rating-card{display:flex;flex-direction:column;justify-content:center;min-height:340px}
+.rating-stars{display:flex;gap:8px;margin:24px 0 8px}
+.rating-stars button{width:48px;height:48px;border:1px solid #6a6070;background:#17263b;color:#7d8796;font-size:27px}
+.rating-stars button.selected{background:#2a3040;border-color:#b78c58;color:#e7bd72}
+.feedback-heading p{line-height:1.8}
+/* صفحة الرئيسية: مفيش قواعد خاصة بيها، كل حاجة جايه من القواعد المشتركة */
+
+/* صفحة عن المطعم: مفيش قواعد خاصة بيها، كل حاجة جايه من القواعد المشتركة */
+
+/* صفحة التواصل: سطر الملاحظة اللي تحت النجوم */
+.rating-hint{margin-top:4px}
