@@ -1,0 +1,49 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: assemble
+        run: |
+          set -e
+          rm -rf site && mkdir -p site
+          python3 - <<'PY'
+          import os, re, shutil
+          for root, dirs, files in os.walk('.'):
+              if '.git' in root or root.startswith('./.github') or root.startswith('./site'):
+                  continue
+              for f in files:
+                  if not f.endswith(('.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.svg', '.webmanifest', '.ico', '.json')):
+                      continue
+                  rel = os.path.relpath(os.path.join(root, f), '.')
+                  parts = [re.sub(r'^\d+-', '', p) for p in rel.split(os.sep)]
+                  dst = os.path.join('site', *parts)
+                  os.makedirs(os.path.dirname(dst) or 'site', exist_ok=True)
+                  shutil.copy(os.path.join(root, f), dst)
+                  print(parts[-1], '<-', rel)
+          PY
+          find site -type f | sort
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
